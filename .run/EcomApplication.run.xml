@@ -1,0 +1,9 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="EcomApplication" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="com.app.ecom.EcomApplication" />
+    <module name="ecom-application" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>
