@@ -9,8 +9,10 @@ import com.app.ecom.repository.ProductRepository;
 import com.app.ecom.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -50,5 +52,23 @@ public class CartService {
             cartItemRepository.save(cartItem);
         }
         return true;
+    }
+
+    @Transactional
+    public boolean deleteItemFromCart(String userId, Long productId) {
+        Optional<Product> productOpt = productRepository.findById(productId);
+        if (productOpt.isEmpty()) return false;
+
+        Optional<User> userOpt = userRepository.findById(Long.valueOf(userId));
+        if (userOpt.isEmpty()) return false;
+
+        cartItemRepository.deleteByUserAndProduct(userOpt.get(), productOpt.get());
+        return true;
+    }
+
+    public List<CartItem> getCart(String userId) {
+        return userRepository.findById(Long.valueOf(userId))
+            .map(cartItemRepository::findByUser)
+            .orElseGet(List::of);
     }
 }
